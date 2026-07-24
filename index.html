@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d35">
+  <meta name="description" content="Recurso educativo sobre los componentes bióticos y abióticos de los ecosistemas.">
+  <title>Componentes de los ecosistemas | CECAR</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#documento">Saltar al documento</a>
+
+  <header class="app-bar">
+    <div class="brand">
+      <button class="icon-button mobile-only" id="menuButton" type="button" aria-label="Abrir índice" aria-controls="sidebar" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <img src="assets/logo-cecar.png" alt="CECAR, Corporación Universitaria del Caribe">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <div class="document-name">
+        <span>Ecología</span>
+        <strong>Componentes de los ecosistemas</strong>
+      </div>
+    </div>
+
+    <div class="toolbar" role="toolbar" aria-label="Herramientas del documento">
+      <button class="icon-button" id="searchButton" type="button" aria-label="Buscar en el documento" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <div class="zoom-controls desktop-tools" aria-label="Control de zoom">
+        <button class="icon-button" id="zoomOut" type="button" aria-label="Reducir zoom">−</button>
+        <output id="zoomValue" aria-live="polite">100%</output>
+        <button class="icon-button" id="zoomIn" type="button" aria-label="Aumentar zoom">+</button>
+      </div>
+      <button class="icon-button desktop-tools" id="fullscreenButton" type="button" aria-label="Ver en pantalla completa">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+      </button>
+      <button class="tool-button" id="printButton" type="button" aria-label="Guardar o imprimir como PDF">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>
+        <span class="desktop-tools">Guardar PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel" hidden>
+    <label for="searchInput">Buscar en el documento</label>
+    <div class="search-field">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="Ej. mutualismo, pH, frailejón..." autocomplete="off">
+      <span id="searchCount" aria-live="polite"></span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <main class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del documento">
+      <div class="sidebar-tabs" role="tablist" aria-label="Opciones de navegación">
+        <button class="tab is-active" id="pagesTab" type="button" role="tab" aria-selected="true" aria-controls="pagesPanel">Páginas</button>
+        <button class="tab" id="indexTab" type="button" role="tab" aria-selected="false" aria-controls="indexPanel">Contenido</button>
+      </div>
+
+      <div class="tab-panel thumbnail-list" id="pagesPanel" role="tabpanel" aria-labelledby="pagesTab">
+        <button class="thumbnail is-active" type="button" data-page="1" aria-label="Ir a la portada">
+          <span class="mini-page mini-cover"><i></i><b>ECOSISTEMAS</b><em>Biótico + abiótico</em></span><small>1</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="2" aria-label="Ir a introducción">
+          <span class="mini-page"><i></i><b>Introducción</b><em></em><em></em><em></em></span><small>2</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="3" aria-label="Ir a componentes bióticos">
+          <span class="mini-page"><i></i><b>La red de la vida</b><em></em><em></em><em></em></span><small>3</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="4" aria-label="Ir a consumidores y descomponedores">
+          <span class="mini-page"><i></i><b>Flujo y reciclaje</b><em></em><em></em><em></em></span><small>4</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="5" aria-label="Ir a relaciones ecológicas">
+          <span class="mini-page"><i></i><b>Relaciones</b><em></em><em></em><em></em></span><small>5</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="6" aria-label="Ir a componentes abióticos">
+          <span class="mini-page"><i></i><b>El escenario físico</b><em></em><em></em><em></em></span><small>6</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="7" aria-label="Ir a interdependencia">
+          <span class="mini-page"><i></i><b>Interdependencia</b><em></em><em></em><em></em></span><small>7</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="8" aria-label="Ir al caso de estudio">
+          <span class="mini-page"><i></i><b>Caso: páramo</b><em></em><em></em><em></em></span><small>8</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="9" aria-label="Ir a síntesis y glosario">
+          <span class="mini-page"><i></i><b>Síntesis</b><em></em><em></em><em></em></span><small>9</small>
+        </button>
+        <button class="thumbnail" type="button" data-page="10" aria-label="Ir a recursos y referencias">
+          <span class="mini-page"><i></i><b>Para continuar</b><em></em><em></em><em></em></span><small>10</small>
+        </button>
+      </div>
+
+      <nav class="tab-panel outline" id="indexPanel" role="tabpanel" aria-labelledby="indexTab" hidden>
+        <button type="button" data-page="1"><span>01</span> Portada</button>
+        <button type="button" data-page="2"><span>02</span> El ecosistema como sistema</button>
+        <button type="button" data-page="3"><span>03</span> Productores</button>
+        <button type="button" data-page="4"><span>04</span> Consumidores y descomponedores</button>
+        <button type="button" data-page="5"><span>05</span> Relaciones ecológicas</button>
+        <button type="button" data-page="6"><span>06</span> Factores abióticos</button>
+        <button type="button" data-page="7"><span>07</span> Límites, hábitat y nicho</button>
+        <button type="button" data-page="8"><span>08</span> Caso: ecosistema de páramo</button>
+        <button type="button" data-page="9"><span>09</span> Síntesis y glosario</button>
+        <button type="button" data-page="10"><span>10</span> Recursos y referencias</button>
+      </nav>
+    </aside>
+    <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="Cerrar índice" tabindex="-1"></button>
+
+    <section class="document-viewport" id="documento" aria-label="Documento educativo" tabindex="-1">
+      <div class="document-stack" id="documentStack">
+        <article class="paper cover-page" id="page-1" data-page="1" data-title="Portada">
+          <div class="cover-topline"><span>RECURSO EDUCATIVO DIGITAL</span><span>01</span></div>
+          <div class="cover-ecosystem" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <svg viewBox="0 0 420 420">
+              <path class="terrain" d="M13 321c59-72 96-80 136-47 51-93 104-129 173-33 33 4 58 29 85 80H13Z"/>
+              <path class="river" d="M222 240c-10 46-64 58-80 94-10 22 2 50 25 73h81c-45-27-50-53-36-73 19-27 56-43 63-78-15-11-33-17-53-16Z"/>
+              <circle class="sun" cx="306" cy="91" r="39"/>
+              <g class="plant"><path d="M123 290v-78M123 249c-30-2-43-17-49-44 29 2 45 16 49 44ZM123 230c28-5 40-20 45-47-28 5-42 19-45 47Z"/></g>
+              <g class="molecules"><circle cx="78" cy="107" r="8"/><circle cx="119" cy="80" r="5"/><circle cx="146" cy="119" r="7"/><path d="m85 103 29-19m9 4 18 25"/></g>
+            </svg>
+          </div>
+          <div class="cover-copy">
+            <p class="eyebrow">ECOLOGÍA · DOCUMENTO INTERACTIVO</p>
+            <h1>Componentes de los <em>ecosistemas</em></h1>
+            <p class="cover-subtitle">Interacciones entre lo biótico y lo abiótico</p>
+            <div class="cover-question"><span aria-hidden="true">↗</span><p><strong>Pregunta orientadora</strong> ¿Cómo determinan los seres vivos y el entorno físico el funcionamiento de un ecosistema?</p></div>
+          </div>
+          <div class="cover-footer"><img src="assets/logo-cecar.png" alt="CECAR"><span>Desliza para explorar</span></div>
+        </article>
+
+        <article class="paper" id="page-2" data-page="2" data-title="El ecosistema como sistema de interacción">
+          <header class="page-header"><span>Fundamentos</span><span>02</span></header>
+          <div class="page-content">
+            <p class="eyebrow">PUNTO DE PARTIDA</p>
+            <h2>El ecosistema como <em>sistema de interacción</em></h2>
+            <p class="lead">Un ecosistema es un sistema biológico constituido por una comunidad de organismos vivos y el medio físico donde se relacionan.</p>
+            <div class="system-diagram" aria-label="Diagrama de relación entre componentes bióticos y abióticos">
+              <div class="system-node biotic"><span>01</span><strong>Biótico</strong><small>Organismos vivos</small></div>
+              <div class="system-link"><i>materia</i><svg viewBox="0 0 180 70" aria-hidden="true"><path d="M4 34C48 3 126 3 176 34M176 39C128 68 50 68 4 39"/><path d="m165 25 11 9-14 2M17 48 4 39l14-3"/></svg><i>energía</i></div>
+              <div class="system-node abiotic"><span>02</span><strong>Abiótico</strong><small>Medio físico-químico</small></div>
+            </div>
+            <div class="two-column-text">
+              <div>
+                <h3>Una mirada ecológica</h3>
+                <p>La ecología estudia las interacciones entre los organismos y su ambiente. Identificar y caracterizar cada componente es el paso previo para comprender procesos más complejos, como el flujo de energía y los ciclos biogeoquímicos.</p>
+              </div>
+              <div>
+                <h3>¿Por qué diferenciarlos?</h3>
+                <p>Distinguir los factores bióticos de los abióticos permite explicar la estructura y el funcionamiento de cualquier ecosistema, y diseñar intervenciones frente a problemas como la pérdida de biodiversidad o la contaminación.</p>
+              </div>
+            </div>
+            <aside class="learning-callout"><span class="callout-icon">!</span><div><strong>Clave de lectura</strong><p>No son dos listas aisladas. Observe siempre qué componente actúa, sobre cuál y con qué consecuencia.</p></div></aside>
+            <div class="page-roadmap">
+              <span><b>01</b> La red de la vida</span><span><b>02</b> El escenario físico</span><span><b>03</b> La interdependencia</span>
+            </div>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>2 / 10</span></footer>
+        </article>
+
+        <article class="paper" id="page-3" data-page="3" data-title="Productores: la base energética">
+          <header class="page-header"><span>Componentes bióticos</span><span>03</span></header>
+          <div class="page-content">
+            <p class="eyebrow">LA RED DE LA VIDA</p>
+            <h2>Productores: <em>la base energética</em></h2>
+            <p class="lead compact">Los componentes bióticos abarcan todos los seres vivos, desde microorganismos hasta plantas y animales. Su organización en niveles tróficos describe cómo se transfiere la energía.</p>
+            <div class="energy-flow">
+              <div class="energy-source"><span aria-hidden="true">☼</span><small>Energía solar</small></div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="energy-plant" aria-hidden="true"><svg viewBox="0 0 140 140"><path d="M69 126V57M69 91C41 90 27 76 23 51c27 1 43 15 46 40ZM69 73c27-3 42-18 47-43-27 3-43 18-47 43Z"/><path d="M42 126h54"/></svg><small>Productor</small></div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="energy-result"><strong>Materia<br>orgánica</strong><small>Base del ecosistema</small></div>
+            </div>
+            <p>Los <button class="term" type="button" data-definition="Organismos capaces de producir su propia materia orgánica a partir de sustancias inorgánicas.">autótrofos</button> sintetizan materia orgánica a partir de sustancias inorgánicas. Constituyen el primer nivel trófico y sostienen la mayoría de los ecosistemas.</p>
+            <div class="compare-cards">
+              <section class="compare-card green">
+                <span class="card-index">A</span><h3>Fotosintéticos</h3>
+                <p>Utilizan energía lumínica para convertir dióxido de carbono y agua en glucosa.</p>
+                <ul><li>Plantas</li><li>Algas</li><li>Cianobacterias</li></ul>
+                <div class="formula">CO₂ + H₂O <span>luz →</span> C₆H₁₂O₆ + O₂</div>
+              </section>
+              <section class="compare-card rust">
+                <span class="card-index">B</span><h3>Quimiosintéticos</h3>
+                <p>Obtienen energía al oxidar compuestos inorgánicos, como sulfuro de hidrógeno o amoníaco.</p>
+                <ul><li>Bacterias especializadas</li><li>Ambientes sin luz</li><li>Fuentes hidrotermales</li></ul>
+                <div class="formula">Compuesto inorgánico <span>oxidación →</span> energía</div>
+              </section>
+            </div>
+            <aside class="micro-prompt"><strong>Piense en contexto</strong><span>En un bosque, ¿qué organismos ocupan el primer nivel trófico?</span><button class="reveal-button" type="button" data-answer="Los árboles, arbustos y demás plantas fotosintéticas son los productores primarios.">Comprobar</button></aside>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>3 / 10</span></footer>
+        </article>
+
+        <article class="paper" id="page-4" data-page="4" data-title="Consumidores y descomponedores">
+          <header class="page-header"><span>Componentes bióticos</span><span>04</span></header>
+          <div class="page-content">
+            <p class="eyebrow">TRANSFERENCIA Y RECICLAJE</p>
+            <h2>Consumir transforma.<br><em>Descomponer renueva.</em></h2>
+            <div class="trophic-strip" aria-label="Niveles de consumidores">
+              <div><span>1</span><strong>Primarios</strong><small>Herbívoros · comen productores</small><i>pasto → conejo</i></div>
+              <div><span>2</span><strong>Secundarios</strong><small>Carnívoros · comen herbívoros</small><i>conejo → zorro</i></div>
+              <div><span>3</span><strong>Terciarios</strong><small>Comen otros carnívoros</small><i>serpiente → águila</i></div>
+              <div><span>±</span><strong>Omnívoros</strong><small>Comen productores y consumidores</small><i>bayas + salmón → oso</i></div>
+            </div>
+            <div class="split-feature">
+              <div>
+                <h3>Consumidores <small>(heterótrofos)</small></h3>
+                <p>Obtienen energía y materia alimentándose de otros seres vivos. Su posición depende de la fuente de alimento, no de una característica fija: un omnívoro puede participar en varios niveles.</p>
+              </div>
+              <div class="decomposer-panel">
+                <div class="decomposer-visual" aria-hidden="true"><span>Materia<br>muerta</span><b>→</b><span>Hongos +<br>bacterias</span><b>→</b><span>Nutrientes<br>inorgánicos</span></div>
+                <h3>Descomponedores <small>(saprotrofos)</small></h3>
+                <p>Descomponen cadáveres, hojas secas y excrementos. Devuelven nutrientes al suelo o al agua, donde vuelven a estar disponibles para los productores.</p>
+              </div>
+            </div>
+            <blockquote class="pull-quote">“Sin descomponedores, los nutrientes quedarían atrapados en la biomasa muerta y la vida se detendría.”</blockquote>
+            <div class="cycle-caption"><span aria-hidden="true">↻</span><p><strong>La energía fluye;</strong> la materia se recicla dentro del ecosistema.</p></div>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>4 / 10</span></footer>
+        </article>
+
+        <article class="paper" id="page-5" data-page="5" data-title="Relaciones ecológicas">
+          <header class="page-header"><span>Componentes bióticos</span><span>05</span></header>
+          <div class="page-content">
+            <p class="eyebrow">DINÁMICA DE LAS POBLACIONES</p>
+            <h2>Relaciones que <em>estructuran comunidades</em></h2>
+            <p class="lead compact">Las interacciones pueden ocurrir entre individuos de la misma especie (intraespecíficas) o de especies diferentes (interespecíficas).</p>
+            <div class="relation-grid">
+              <button class="relation-card" type="button" data-detail="Dos o más organismos utilizan el mismo recurso limitado: alimento, espacio o pareja. Puede ser intraespecífica o interespecífica."><span class="relation-sign bad">−</span><span class="relation-sign bad">−</span><strong>Competencia</strong><small>Ambos se perjudican</small><i>Ver ejemplo +</i></button>
+              <button class="relation-card" type="button" data-detail="Un depredador captura y consume a una presa. Ejemplo: un zorro que caza un conejo."><span class="relation-sign good">+</span><span class="relation-sign bad">−</span><strong>Depredación</strong><small>Uno gana, otro pierde</small><i>Ver ejemplo +</i></button>
+              <button class="relation-card" type="button" data-detail="El parásito vive a expensas del hospedador y le causa daño, aunque generalmente no lo mata a corto plazo."><span class="relation-sign good">+</span><span class="relation-sign bad">−</span><strong>Parasitismo</strong><small>Beneficio con daño</small><i>Ver ejemplo +</i></button>
+              <button class="relation-card featured" type="button" data-detail="Ambas especies se benefician. Ejemplo: los polinizadores obtienen alimento y las plantas con flores dispersan su polen."><span class="relation-sign good">+</span><span class="relation-sign good">+</span><strong>Mutualismo</strong><small>Beneficio recíproco</small><i>Ver ejemplo +</i></button>
+              <button class="relation-card wide" type="button" data-detail="Una especie se beneficia y la otra no se ve afectada. Ejemplo: las rémoras se adhieren a los tiburones para transportarse."><span class="relation-sign good">+</span><span class="relation-sign neutral">0</span><strong>Comensalismo</strong><small>Beneficio sin efecto aparente</small><i>Ver ejemplo +</i></button>
+            </div>
+            <div class="interaction-note"><span>+</span><p>beneficio</p><span>−</span><p>perjuicio</p><span>0</span><p>efecto neutro</p></div>
+            <aside class="learning-callout"><span class="callout-icon">?</span><div><strong>Pregunta de análisis</strong><p>Si dos frailejones compiten por agua y pertenecen a la misma especie, ¿cómo clasificaría la interacción?</p><button class="reveal-button inline" type="button" data-answer="Es una competencia intraespecífica (−/−).">Revelar respuesta</button></div></aside>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>5 / 10</span></footer>
+        </article>
+
+        <article class="paper" id="page-6" data-page="6" data-title="Componentes abióticos">
+          <header class="page-header"><span>Componentes abióticos</span><span>06</span></header>
+          <div class="page-content">
+            <p class="eyebrow">EL ESCENARIO FÍSICO-QUÍMICO</p>
+            <h2>Condiciones que <em>hacen posible la vida</em></h2>
+            <p class="lead compact">Los factores no vivos conforman el ambiente e influyen en la distribución, actividad y supervivencia de los organismos.</p>
+            <div class="factor-grid">
+              <section class="factor-card climate"><span class="factor-icon">☼</span><div><p class="eyebrow">CLIMÁTICOS</p><h3>Temperatura, luz y precipitación</h3><ul><li>La temperatura modifica las tasas metabólicas y la distribución.</li><li>La luz aporta energía a la fotosíntesis y regula ritmos circadianos.</li><li>La precipitación define la disponibilidad de agua y los biomas.</li></ul></div></section>
+              <section class="factor-card soil"><span class="factor-icon">≋</span><div><p class="eyebrow">EDÁFICOS</p><h3>El suelo como sustrato</h3><ul><li>Arena, limo y arcilla determinan retención de agua y aireación.</li><li>El humus aporta nutrientes y mejora la estructura.</li><li>El pH afecta la disponibilidad de nutrientes.</li></ul></div></section>
+              <section class="factor-card water"><span class="factor-icon">⌇</span><div><p class="eyebrow">HIDROGRÁFICOS</p><h3>El agua y su dinámica</h3><ul><li>Corrientes y mareas transportan nutrientes y organismos.</li><li>La turbidez reduce la penetración de la luz.</li><li>La salinidad selecciona qué organismos pueden habitar el medio.</li></ul></div></section>
+              <section class="factor-card chemistry"><span class="factor-icon">pH</span><div><p class="eyebrow">QUÍMICOS</p><h3>Concentraciones decisivas</h3><ul><li>Acidez y alcalinidad influyen en procesos fisiológicos.</li><li>El oxígeno disuelto es crítico para la vida acuática aeróbica.</li><li>Nitrógeno, fósforo y potasio pueden limitar a los productores.</li></ul></div></section>
+            </div>
+            <aside class="micro-prompt"><strong>Conecte variables</strong><span>¿Qué cadena de efectos produciría un aumento de turbidez?</span><button class="reveal-button" type="button" data-answer="Menos penetración de luz → menor fotosíntesis → menor producción primaria y menos energía disponible para la red trófica.">Explorar</button></aside>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>6 / 10</span></footer>
+        </article>
+
+        <article class="paper" id="page-7" data-page="7" data-title="Interdependencia biótico-abiótico">
+          <header class="page-header"><span>Interdependencia</span><span>07</span></header>
+          <div class="page-content">
+            <p class="eyebrow">PRINCIPIOS DE FUNCIONAMIENTO</p>
+            <h2>La vida ocurre <em>dentro de límites</em></h2>
+            <div class="law-layout">
+              <section class="law-card">
+                <span class="law-number">01</span><p class="eyebrow">LEY DEL MÍNIMO</p><h3>Liebig</h3>
+                <p>El crecimiento no está controlado por la cantidad total de recursos, sino por el recurso más escaso: el <strong>factor limitante</strong>.</p>
+                <div class="barrel" aria-label="Representación de un recurso limitante"><i style="--h:70%"></i><i style="--h:90%"></i><i class="limit" style="--h:42%"></i><i style="--h:82%"></i><i style="--h:65%"></i><span>recurso escaso</span></div>
+                <small>Ejemplo: el hierro puede limitar el fitoplancton aunque otros nutrientes sean abundantes.</small>
+              </section>
+              <section class="law-card tolerance-card">
+                <span class="law-number">02</span><p class="eyebrow">LEY DE LA TOLERANCIA</p><h3>Shelford</h3>
+                <p>Cada factor abiótico tiene un rango dentro del cual un organismo puede sobrevivir.</p>
+                <div class="tolerance-chart" aria-label="Rango de tolerancia"><div class="curve"></div><div class="zones"><span>intolerancia</span><span>estrés</span><span>óptimo</span><span>estrés</span><span>intolerancia</span></div></div>
+                <small>Fuera de los límites mínimo y máximo, el organismo no puede subsistir.</small>
+              </section>
+            </div>
+            <div class="habitat-niche">
+              <div><span class="big-word">DÓNDE</span><p class="eyebrow">HÁBITAT</p><h3>La “dirección”</h3><p>Lugar físico donde vive un organismo, definido por condiciones abióticas y componentes bióticos.</p></div>
+              <div class="not-equal">≠</div>
+              <div><span class="big-word">CÓMO</span><p class="eyebrow">NICHO ECOLÓGICO</p><h3>La “profesión”</h3><p>Rol funcional: qué come, cómo interactúa y cómo responde a las condiciones del entorno.</p></div>
+            </div>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>7 / 10</span></footer>
+        </article>
+
+        <article class="paper case-page" id="page-8" data-page="8" data-title="Caso de estudio: ecosistema de páramo">
+          <header class="page-header"><span>Caso de estudio</span><span>08</span></header>
+          <div class="page-content">
+            <div class="case-hero">
+              <div><p class="eyebrow">ALTA MONTAÑA NEOTROPICAL</p><h2>El páramo:<br><em>una esponja viva</em></h2><p>La regulación hídrica emerge de una interacción precisa entre clima, suelo y organismos adaptados.</p></div>
+              <div class="paramo-art" aria-hidden="true"><span class="mountain m1"></span><span class="mountain m2"></span><span class="fog f1"></span><span class="fog f2"></span><span class="frailejon"><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="frailejon small"><i></i><i></i><i></i><i></i><i></i><b></b></span></div>
+            </div>
+            <div class="case-facts">
+              <span><b>&gt; 3.000</b> msnm</span><span><b>Bajas</b> temperaturas</span><span><b>Alta</b> radiación UV</span><span><b>Andosol</b> rico en materia orgánica</span>
+            </div>
+            <div class="case-analysis">
+              <div>
+                <h3>Adaptación biótica</h3>
+                <p>Las hojas suculentas y cubiertas de pubescencia del frailejón (<em>Espeletia sp.</em>) resisten las bajas temperaturas y capturan humedad de la neblina.</p>
+              </div>
+              <div>
+                <h3>Transformación abiótica</h3>
+                <p>Al morir, las hojas forman un colchón orgánico que se integra al suelo, aumenta el almacenamiento de agua y permite su liberación gradual hacia los ríos.</p>
+              </div>
+            </div>
+            <div class="causal-chain"><span>Frailejón</span><b>→</b><span>captura humedad</span><b>→</b><span>enriquece el suelo</span><b>→</b><span>regula el caudal</span></div>
+            <section class="reflection">
+              <div class="reflection-heading"><p class="eyebrow">PAUSA ACTIVA</p><h3>Analice el sistema</h3></div>
+              <form id="caseQuiz">
+                <fieldset><legend>Un aumento sostenido de 2 °C podría:</legend>
+                  <label><input type="radio" name="quiz" value="a"><span>Ampliar siempre el rango óptimo del frailejón.</span></label>
+                  <label><input type="radio" name="quiz" value="b"><span>Desplazarlo hacia una zona de estrés térmico.</span></label>
+                  <label><input type="radio" name="quiz" value="c"><span>No producir cambios por tratarse de un factor abiótico.</span></label>
+                </fieldset>
+                <button type="submit">Comprobar respuesta</button><output id="quizFeedback" aria-live="polite"></output>
+              </form>
+            </section>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>8 / 10</span></footer>
+        </article>
+
+        <article class="paper" id="page-9" data-page="9" data-title="Síntesis y glosario">
+          <header class="page-header"><span>Síntesis</span><span>09</span></header>
+          <div class="page-content">
+            <p class="eyebrow">INTEGRACIÓN CONCEPTUAL</p>
+            <h2>De los componentes<br><em>a los procesos</em></h2>
+            <div class="synthesis-map">
+              <div class="synth biotic-synth"><p class="eyebrow">ACTORES</p><strong>Bióticos</strong><span>Productores</span><span>Consumidores</span><span>Descomponedores</span></div>
+              <div class="synth-center"><span>interacciones</span><strong>ECOSISTEMA</strong><small>estructura + función</small></div>
+              <div class="synth abiotic-synth"><p class="eyebrow">ESCENARIO</p><strong>Abióticos</strong><span>Clima</span><span>Suelo y agua</span><span>Química</span></div>
+            </div>
+            <p class="synthesis-copy">La estructura y el funcionamiento emergen de una red compleja: los factores abióticos imponen límites sobre la vida y los organismos, a su vez, modifican su entorno físico-químico. Reconocer actores y escenario permite estudiar después la trama: el flujo de energía y los ciclos biogeoquímicos.</p>
+            <div class="glossary-heading"><p class="eyebrow">GLOSARIO ESENCIAL</p><span>Seleccione un concepto para ampliar</span></div>
+            <div class="glossary-chips" aria-label="Glosario interactivo">
+              <button type="button" data-definition="Componente no vivo, físico o químico: temperatura, luz, agua o pH.">Abiótico</button>
+              <button type="button" data-definition="Organismo que produce materia orgánica a partir de sustancias inorgánicas.">Autótrofo</button>
+              <button type="button" data-definition="Componente vivo o derivado de organismos vivos.">Biótico</button>
+              <button type="button" data-definition="Sistema formado por una comunidad, su medio físico y las interacciones entre ambos.">Ecosistema</button>
+              <button type="button" data-definition="Relativo a las propiedades físicas, químicas y biológicas del suelo.">Edáfico</button>
+              <button type="button" data-definition="Ambiente físico y geográfico en el que vive una especie.">Hábitat</button>
+              <button type="button" data-definition="Organismo que obtiene energía y materia consumiendo a otros seres vivos.">Heterótrofo</button>
+              <button type="button" data-definition="Papel funcional de una especie, incluidas sus interacciones y uso de recursos.">Nicho ecológico</button>
+              <button type="button" data-definition="Organismo que obtiene nutrientes de materia orgánica muerta o en descomposición.">Saprotrofo</button>
+            </div>
+            <div class="definition-box" id="definitionBox" aria-live="polite"><span>i</span><p><strong>Explore el glosario.</strong> Aquí aparecerá la definición seleccionada.</p></div>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>9 / 10</span></footer>
+        </article>
+
+        <article class="paper resources-page" id="page-10" data-page="10" data-title="Recursos y referencias">
+          <header class="page-header"><span>Para continuar</span><span>10</span></header>
+          <div class="page-content">
+            <p class="eyebrow">PROFUNDIZACIÓN</p>
+            <h2>Observe, contraste<br><em>y conecte</em></h2>
+            <div class="resource-grid">
+              <section><span>01</span><h3>Leer</h3><p><em>Elements of Ecology</em>, capítulos “The Physical Environment” y “The Organism and Its Environment”.</p></section>
+              <section><span>02</span><h3>Observar</h3><p>Use <strong>iNaturalist</strong> para registrar organismos de su entorno y construir un inventario de biodiversidad.</p></section>
+              <section><span>03</span><h3>Analizar</h3><p>Consulte datos de temperatura y precipitación en IDEAM o NOAA y relaciónelos con especies locales.</p></section>
+              <section><span>04</span><h3>Contextualizar</h3><p>Explore los reportes del Instituto Humboldt sobre el estado de los ecosistemas de páramo.</p></section>
+            </div>
+            <div class="challenge-box">
+              <div><p class="eyebrow">RETO DE TRANSFERENCIA</p><h3>Del concepto a la acción</h3></div>
+              <p>Diseñe una propuesta educativa para una comunidad que dependa del agua del páramo. Explique, a partir del frailejón, cómo conservar un componente biótico protege un recurso abiótico.</p>
+            </div>
+            <section class="references">
+              <h3>Referencias</h3>
+              <div class="reference-columns">
+                <p>Begon, M., Townsend, C. R., &amp; Harper, J. L. (2006). <em>Ecology: From individuals to ecosystems</em> (4th ed.). Blackwell.</p>
+                <p>Buytaert, W., Célleri, R., De Bièvre, B., &amp; Wyseure, G. (2006). Human impact on the hydrology of the Andean páramos. <em>Earth-Science Reviews, 79</em>(1–2), 53–72. <a href="https://doi.org/10.1016/j.earscirev.2006.06.002" target="_blank" rel="noreferrer">doi.org/10.1016/j.earscirev.2006.06.002</a></p>
+                <p>Chapin, F. S., Matson, P. A., &amp; Vitousek, P. M. (2011). <em>Principles of terrestrial ecosystem ecology</em> (2nd ed.). Springer.</p>
+                <p>Odum, E. P., &amp; Barrett, G. W. (2005). <em>Fundamentals of ecology</em> (5th ed.). Thomson Brooks/Cole.</p>
+                <p>Shelford, V. E. (1913). The reactions of certain animals to gradients of evaporating power of air. <em>Biological Bulletin, 25</em>(2), 79–120.</p>
+                <p>Smith, T. M., &amp; Smith, R. L. (2015). <em>Elements of ecology</em> (9th ed.). Pearson.</p>
+              </div>
+            </section>
+          </div>
+          <footer class="page-footer"><span>CECAR · Ecología</span><span>10 / 10</span></footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="page-navigator" aria-label="Navegación entre páginas">
+    <button id="prevPage" type="button" aria-label="Página anterior">←</button>
+    <span>Página <input id="pageInput" type="number" min="1" max="10" value="1" aria-label="Número de página"> de 10</span>
+    <button id="nextPage" type="button" aria-label="Página siguiente">→</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="detail-dialog" id="detailDialog">
+    <button class="dialog-close" type="button" aria-label="Cerrar">×</button>
+    <p class="eyebrow">INTERACCIÓN ECOLÓGICA</p>
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogBody"></p>
+  </dialog>
+</body>
+</html>
